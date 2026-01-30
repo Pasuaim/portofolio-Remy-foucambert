@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio – Accueil</title>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+
+    body {
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* FOND MATRIX ANIMÉ */
+    canvas#matrix {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    header { background: #111; color: #fff; padding: 2rem; position: relative; }
+
+    /* LOGO : POSITION ET CROP */
+    .logo-container {
+      position: absolute;
+      top: 25px;
+      left: 40px;
+      height: 110px; 
+      width: 110px;
+      border-radius: 50%;
+      border: 0.5px solid #0F0;
+      box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+      overflow: hidden; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      background: #000;
+    }
+
+    .header-logo {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      transform: scale(1.55); 
+    }
+
+    nav { display: flex; justify-content: center; gap: 25px; margin-top: 1rem; }
+    nav a { color: #fff; text-decoration: none; font-weight: bold; padding: 8px 12px; display: block; }
+
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      min-width: 220px;
+      border-radius: 6px;
+      z-index: 30;
+    }
+
+    .dropdown-content a { padding: 10px; font-weight: normal; border-bottom: 1px solid #333; }
+    .dropdown-content a:hover { background: #444; color: #0F0; }
+    .dropdown:hover .dropdown-content { display: block; }
+
+    main { padding: 4rem 10%; text-align: center; }
+
+    /* CAROUSEL IMAGES INFORMATIQUE */
+    .carousel-section {
+      margin-top: 40px;
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: 20px;
+      animation: scroll-carousel 30s linear infinite;
+      width: max-content;
+    }
+
+    .image-card {
+      min-width: 260px;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,255,0,0.25);
+    }
+
+    @keyframes scroll-carousel {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    footer {
+      background: #111;
+      color: #fff;
+      text-align: center;
+      padding: 1rem;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<header>
+  <div class="logo-container">
+    <img src="logo.png" alt="Logo RF" class="header-logo">
+  </div>
+  
+  <h1 style="text-align:center;">Portfolio – Remy Foucambert</h1>
+
+  <nav>
+    <div class="dropdown">
+      <a href="index.html">Accueil ▾</a>
+      <div class="dropdown-content">
+        <a href="index.html">Logo</a>
+        <a href="index.html">Nom / Prénom</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="profil.html">Profil ▾</a>
+      <div class="dropdown-content">
+        <a href="presentation.html">Présentation</a>
+        <a href="loisirs.html">Loisirs</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="parcours.html">Parcours professionnel ▾</a>
+      <div class="dropdown-content">
+        <a href="experiences.html">Expériences professionnelles</a>
+        <a href="stages.html">Rapports de stages</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="formations.html">Formations ▾</a>
+      <div class="dropdown-content">
+        <a href="diplomes.html">Diplômes</a>
+        <a href="competences.html">Compétences</a>
+        <a href="scolarite.html">Scolarité</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="cv.html">CV ▾</a>
+      <div class="dropdown-content">
+        <a href="cv.pdf" target="_blank">Lien PDF</a>
+      </div>
+    </div>
+
+    <div class="dropdown">
+      <a href="contact.html">Contact ▾</a>
+      <div class="dropdown-content">
+        <a href="mailto:votre-email@exemple.com">Email</a>
+        <a href="contact.html">Réseaux sociaux</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div style="display:flex; justify-content:flex-end; align-items:center; min-height:60vh; padding-right:10%;">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:20px; max-width:350px;">
+      
+      <div style="width:220px; height:300px; border-radius:12px; overflow:hidden; border: 2px solid #0F0; box-shadow: 0 0 15px #0F0;">
+        <img src="profil.png" alt="Remy Foucambert" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+
+      <div style="text-align:center;">
+        <h2>Bienvenue</h2>
+        <p>Je m'appelle <strong>Remy Foucambert</strong>. Je développe mes compétences dans le domaine du numérique.</p>
+      </div>
+
+      <div class="carousel-section">
+        <div class="carousel-track">
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1562813733-b31f71025d54?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1451187534963-5658681c6464?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1562813733-b31f71025d54?w=500"></div>
+          <div class="image-card"><img src="https://images.unsplash.com/photo-1451187534963-5658681c6464?w=500"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2026 – Remy Foucambert</p>
+</footer>
+
+<script>
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const letters = '01';
+  const fontSize = 16;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#0F0';
+    ctx.font = fontSize + 'px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 33);
+
+  window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+</script>
+
+</body>
+</html>
